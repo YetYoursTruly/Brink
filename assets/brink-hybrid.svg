@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" role="img" aria-labelledby="title description">
+  <title id="title">How Brink's GPU-first inference works</title>
+  <desc id="description">Brink runs the model on the GPU, checks for invalid values, then recomputes the affected decoder layers on the CPU. If repair is unsupported, the reply is retried on the CPU.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#151820"/>
+      <stop offset="1" stop-color="#202535"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#93a4c4"/>
+    </marker>
+    <marker id="arrow-warn" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#f3a978"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="360" rx="24" fill="url(#background)"/>
+  <text x="44" y="58" fill="#f5f2eb" font-family="Inter, sans-serif" font-size="24" font-weight="700">GPU first. Repair only what fails.</text>
+  <text x="44" y="88" fill="#aeb7ca" font-family="Inter, sans-serif" font-size="14">Brink watches for non-finite activations and logits during local inference.</text>
+  <g font-family="Inter, sans-serif">
+    <rect x="44" y="132" width="190" height="112" rx="16" fill="#25304a" stroke="#7186bd"/>
+    <text x="66" y="168" fill="#c6d4ff" font-size="13" font-weight="700">INPUT</text>
+    <text x="66" y="199" fill="#fff" font-size="18" font-weight="600">Prompt + context</text>
+    <text x="66" y="223" fill="#aeb7ca" font-size="13">Fresh chat or history</text>
+    <path d="M245 188h54" stroke="#93a4c4" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="314" y="132" width="206" height="112" rx="16" fill="#1e3c37" stroke="#62b49a"/>
+    <text x="336" y="168" fill="#99edce" font-size="13" font-weight="700">NORMAL PATH</text>
+    <text x="336" y="199" fill="#fff" font-size="18" font-weight="600">Run on GPU</text>
+    <text x="336" y="223" fill="#b9d1c9" font-size="13">VRAM cap + validity checks</text>
+    <path d="M531 188h54" stroke="#93a4c4" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="600" y="132" width="160" height="112" rx="16" fill="#332c3d" stroke="#b695c8"/>
+    <text x="622" y="168" fill="#dfc2f0" font-size="13" font-weight="700">IF INVALID</text>
+    <text x="622" y="199" fill="#fff" font-size="18" font-weight="600">Find layer</text>
+    <text x="622" y="223" fill="#d2c4da" font-size="13">Probe activations</text>
+    <path d="M771 188h48" stroke="#f3a978" stroke-width="2" marker-end="url(#arrow-warn)"/>
+    <rect x="834" y="132" width="126" height="112" rx="16" fill="#493127" stroke="#f3a978"/>
+    <text x="852" y="168" fill="#ffd0ad" font-size="13" font-weight="700">REPAIR</text>
+    <text x="852" y="199" fill="#fff" font-size="18" font-weight="600">CPU FP32</text>
+    <text x="852" y="223" fill="#f1c8ad" font-size="13">Suffix, then retry</text>
+    <path d="M897 253v42H414v-43" fill="none" stroke="#f3a978" stroke-width="2" marker-end="url(#arrow-warn)"/>
+    <text x="500" y="321" text-anchor="middle" fill="#d4d9e3" font-size="14">If layer repair cannot safely run, retry the whole reply on CPU.</text>
+  </g>
+</svg>
