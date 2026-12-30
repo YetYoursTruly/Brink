@@ -138,21 +138,38 @@ it is distributed separately from the Git source:
 
 1. Download `monika-smollm2-360m.tar.gz` from the
    [Brink v0.1.1 release](https://github.com/YetYoursTruly/Brink/releases/tag/v0.1.1)
-   into the repository root.
+   into the repository root. This is a large file; this command resumes a
+   partial download:
+
+   ```bash
+   curl --fail --location --retry 5 --retry-all-errors --continue-at - \
+     --output monika-smollm2-360m.tar.gz \
+     https://github.com/YetYoursTruly/Brink/releases/download/v0.1.1/monika-smollm2-360m.tar.gz
+   ```
+
 2. Verify it against [`MODEL-SHA256SUMS`](MODEL-SHA256SUMS) with
-   `sha256sum -c MODEL-SHA256SUMS`.
+   `sha256sum -c MODEL-SHA256SUMS`. **Do not extract it if verification fails**;
+   delete/retry the incomplete download.
 3. Extract its contents into the repository's `model/` directory with
    `tar -xzf monika-smollm2-360m.tar.gz -C model`. The archive files are
    packaged as readable files (mode `0644`).
 4. Use the same checkpoint in both modes:
 
-```bash
-brink --model model --device cpu --timing "PASTE THE SAME PROMPT HERE"
-brink --model model --device cuda --timing "PASTE THE SAME PROMPT HERE"
+   ```bash
+   brink --model model --device cpu --timing "PASTE THE SAME PROMPT HERE"
+   brink --model model --device cuda --timing "PASTE THE SAME PROMPT HERE"
+   ```
+
+PowerShell download/resume:
+
+```powershell
+curl.exe -fL --retry 5 --retry-all-errors -C - `
+  -o .\monika-smollm2-360m.tar.gz `
+  https://github.com/YetYoursTruly/Brink/releases/download/v0.1.1/monika-smollm2-360m.tar.gz
 ```
 
-PowerShell can verify the same digest with
-`Get-FileHash .\monika-smollm2-360m.tar.gz -Algorithm SHA256` and extract with
+Verify with `Get-FileHash .\monika-smollm2-360m.tar.gz -Algorithm SHA256` and
+compare its hash with [`MODEL-SHA256SUMS`](MODEL-SHA256SUMS), then extract with
 `tar -xzf .\monika-smollm2-360m.tar.gz -C model`.
 
 `model/training_metadata.json` records its base model and training settings.
