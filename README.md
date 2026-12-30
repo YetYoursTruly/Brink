@@ -96,6 +96,21 @@ of the CPU-only install command. Brink never silently turns an unavailable
 CUDA device into a claimed GPU run: `--device cuda` exits with an error when
 CUDA is unavailable.
 
+### Install the release wheel
+
+The [v0.1.1 release](https://github.com/YetYoursTruly/Brink/releases/tag/v0.1.1)
+also includes a small, cross-platform Python wheel for the Brink CLI:
+[`brink_chat-0.1.0-py3-none-any.whl`](https://github.com/YetYoursTruly/Brink/releases/download/v0.1.1/brink_chat-0.1.0-py3-none-any.whl).
+After installing Python, PyTorch, and Transformers using the steps above,
+download the wheel and install it with:
+
+```bash
+python -m pip install --no-deps ./brink_chat-0.1.0-py3-none-any.whl
+```
+
+The wheel contains Brink's Python CLI, not model weights or native runtimes.
+It still needs Python 3.10+, PyTorch, and Transformers installed separately.
+
 The first run downloads the selected Hugging Face model into its normal local
 cache. No model is downloaded into this Git repository.
 
