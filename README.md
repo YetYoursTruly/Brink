@@ -249,5 +249,5 @@ Apache-2.0 model terms; see [MODEL-LICENSE.md](MODEL-LICENSE.md) and
 
 ## AI usage
 
-GPT 6 Luna was used to help build this project. The idea was inspired by
-Claude Sonnet 5.6.
+GPT 6 Luna assisted with the development of Brink. The project's original idea
+was inspired by Claude Sonnet 5.6.
