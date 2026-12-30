@@ -137,12 +137,13 @@ using 90 Linux-assistant examples. The checkpoint itself is about 1.45 GB, so
 it is distributed separately from the Git source:
 
 1. Download `monika-smollm2-360m.tar.gz` from the
-   [Brink v0.1.0 release](https://github.com/YetYoursTruly/Brink/releases/tag/v0.1.0)
+   [Brink v0.1.1 release](https://github.com/YetYoursTruly/Brink/releases/tag/v0.1.1)
    into the repository root.
 2. Verify it against [`MODEL-SHA256SUMS`](MODEL-SHA256SUMS) with
    `sha256sum -c MODEL-SHA256SUMS`.
 3. Extract its contents into the repository's `model/` directory with
-   `tar -xzf monika-smollm2-360m.tar.gz -C model`.
+   `tar -xzf monika-smollm2-360m.tar.gz -C model`. The archive files are
+   packaged as readable files (mode `0644`).
 4. Use the same checkpoint in both modes:
 
 ```bash

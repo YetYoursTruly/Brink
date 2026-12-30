@@ -2,7 +2,7 @@
 
 The exact local fine-tuned checkpoint is distributed as a GitHub Release asset,
 not as Git objects. Download `monika-smollm2-360m.tar.gz` from the Brink
-`v0.1.0` release and extract it in this directory. The archive contains the
+`v0.1.1` release and extract it in this directory. The archive contains the
 weights, tokenizer, config, and `training_metadata.json` used for the reported
 comparison.
 
