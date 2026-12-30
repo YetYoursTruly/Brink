@@ -246,3 +246,8 @@ Brink source code is MIT-licensed; see [LICENSE](LICENSE). The fine-tuned
 checkpoint is based on SmolLM2-360M-Instruct and retains its separate
 Apache-2.0 model terms; see [MODEL-LICENSE.md](MODEL-LICENSE.md) and
 [`LICENSE-APACHE-2.0.txt`](LICENSE-APACHE-2.0.txt).
+
+## AI usage
+
+GPT 6 Luna was used to help build this project. The idea was inspired by
+Claude Sonnet 5.6.
