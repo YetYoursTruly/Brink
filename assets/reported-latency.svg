@@ -2,18 +2,18 @@
   <title id="title">User-reported first-reply latency comparison</title>
   <desc id="description">A CPU-only reply was reported at about five seconds. Brink GPU-first with CPU repair was reported at about half a second, about ten times faster in that single observation. This is not an independently measured benchmark.</desc>
   <rect width="1000" height="420" rx="24" fill="#17191e"/>
-  <text x="48" y="62" fill="#f5f2eb" font-family="Inter, sans-serif" font-size="25" font-weight="700">One reported first-reply comparison</text>
-  <text x="48" y="93" fill="#aeb7ca" font-family="Inter, sans-serif" font-size="14">Same prompt, same reported device; single observation, not a benchmark suite.</text>
-  <g font-family="Inter, sans-serif">
+  <text x="48" y="62" fill="#f5f2eb" font-family="'Anthropic Serif', Georgia, serif" font-size="25" font-weight="700">One reported first-reply comparison</text>
+  <text x="48" y="93" fill="#aeb7ca" font-family="'Anthropic Sans', Inter, sans-serif" font-size="14">Same prompt, same reported device; single observation, not a benchmark suite.</text>
+  <g font-family="'Anthropic Sans', Inter, sans-serif">
     <text x="55" y="160" fill="#d8dce6" font-size="16" font-weight="600">CPU only</text>
     <rect x="180" y="133" width="700" height="40" rx="10" fill="#394256"/>
     <rect x="180" y="133" width="700" height="40" rx="10" fill="#8794ad"/>
-    <text x="900" y="160" fill="#fff" font-size="16" font-weight="700">~5 s</text>
+    <text x="900" y="160" fill="#fff" font-family="'Anthropic Mono', ui-monospace, monospace" font-size="16" font-weight="700">~5 s</text>
     <text x="55" y="236" fill="#d8dce6" font-size="16" font-weight="600">Brink hybrid</text>
     <rect x="180" y="209" width="700" height="40" rx="10" fill="#394256"/>
     <rect x="180" y="209" width="70" height="40" rx="10" fill="#e5a26f"/>
-    <text x="269" y="236" fill="#ffd0ad" font-size="16" font-weight="700">~0.5 s</text>
-    <text x="180" y="281" fill="#aeb7ca" font-size="13">Reported ratio: about 10× for this one prompt</text>
+    <text x="269" y="236" fill="#ffd0ad" font-family="'Anthropic Mono', ui-monospace, monospace" font-size="16" font-weight="700">~0.5 s</text>
+    <text x="180" y="281" fill="#aeb7ca" font-family="'Anthropic Mono', ui-monospace, monospace" font-size="13">Reported ratio: about 10× for this one prompt</text>
     <rect x="48" y="310" width="904" height="74" rx="12" fill="#30241e" stroke="#80593d"/>
     <text x="70" y="339" fill="#ffd0ad" font-size="14" font-weight="700">Important</text>
     <text x="70" y="363" fill="#e7d4c6" font-size="13">User-reported timings are not independently reproduced. Brink targets faulty GPUs; it does not speed up healthy GPUs.</text>

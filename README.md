@@ -5,6 +5,9 @@ repairs invalid GPU activations on the CPU.** It is aimed mainly at machines
 where GPU inference is unreliable. CPU-only chat always remains available.
 
 ![Brink GPU-first inference and CPU repair flow](assets/brink-hybrid.svg)
+The diagrams prefer Anthropic Serif for headlines, Anthropic Sans for body
+copy, and Anthropic Mono for compact labels. Fonts are not bundled; each family
+falls back to a suitable system font if it is not installed.
 
 > [!WARNING]
 > Brink is **not a speed-up for healthy GPUs**. On a healthy GPU it follows the
